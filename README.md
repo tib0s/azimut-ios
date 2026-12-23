@@ -17,22 +17,14 @@ L'IPA est **non signée** : AltStore, SideStore, Sideloadly ou TrollStore la
 resignent avec le compte Apple de l'utilisateur. Le `source.json` n'est créé
 qu'avec une release d'application (`v*`), pas avec la release des tuiles.
 
-## Installer avec SideStore / AltStore Classic
+## Installer avec SideStore
 
-Méthode recommandée pour recevoir les mises à jour. L'application demande
-**iOS 17 minimum**.
+SideStore signe l'IPA avec votre compte Apple, sans notarisation Apple.
+L'application demande **iOS 17 minimum**.
 
-> **AltStore PAL** (le marché alternatif européen) ne peut pas installer cette
-> IPA : il exige une application **notarized** par Apple avec un
-> `marketplaceID`. L'erreur « apps are missing a marketplaceID / not
-> notarized » vient de là. Utiliser **AltStore Classic** (avec AltServer),
-> **SideStore** ou **Sideloadly**.
-
-1. Installer **SideStore** ou **AltStore Classic** sur l'iPhone.
-   - SideStore : suivre sa procédure d'installation initiale depuis un Mac/PC.
-   - AltStore Classic : installer **AltServer** sur Mac/PC, puis AltStore
-     sur l'iPhone.
-2. Ouvrir AltStore Classic/SideStore → **Sources** → **+**.
+1. Installer **SideStore** sur l'iPhone en suivant sa procédure initiale :
+   un Mac/PC est nécessaire pour l'appairage.
+2. Ouvrir SideStore → **Sources** → **+**.
 3. Coller l'URL de la source :
 
    ```text
@@ -42,10 +34,13 @@ Méthode recommandée pour recevoir les mises à jour. L'application demande
 4. Ouvrir la fiche **Azimut** → **Installer**.
 5. Si iOS le demande : **Réglages → Général → VPN et gestion de l'appareil**
    → faire confiance au certificat développeur.
+6. Avant expiration, rafraîchir l'application depuis SideStore.
 
-Avec un compte Apple gratuit, l'app expire après **7 jours** : SideStore ou
-AltStore permettent de la rafraîchir. Un compte développeur Apple payant
-donne **1 an**.
+Avec un compte Apple gratuit, l'app expire après **7 jours** et doit être
+rafraîchie. Un compte développeur Apple payant donne **1 an**.
+
+> Ce guide utilise SideStore. AltStore PAL ne convient pas à cette IPA :
+> il exige une notarisation Apple et un `marketplaceID`.
 
 ## Téléchargement des tuiles
 
