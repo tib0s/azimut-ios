@@ -1,0 +1,120 @@
+name: Tuiles Valhalla
+
+# Construit les paquets de routage régionaux depuis les extraits OSM Geofabrik,
+# puis les publie comme assets de la release `valhalla-tiles`. Ce dépôt public
+# ne contient que les tuiles : l'application Azimut reste privée.
+#
+# Lancement manuel : Actions → Tuiles Valhalla → Run workflow.
+# `regions` accepte « all » ou une liste « alsace,corse,rhone-alpes ».
+
+on:
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: "Zones à construire : all ou alsace,corse,…"
+        required: false
+        default: all
+      publish:
+        description: "Publier les paquets et le catalogue sur la release"
+        type: boolean
+        default: true
+  # Rafraîchissement mensuel des extraits Geofabrik et des paquets.
+  schedule:
+    - cron: "0 4 1 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: valhalla-tiles
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Liste des zones
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire la matrice
+        id: matrix
+        env:
+          REGIONS: ${{ inputs.regions }}
+        run: |
+          python scripts/valhalla_regions.py --ids "$REGIONS" > matrix.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          matrix = json.loads(Path("matrix.json").read_text("utf-8"))
+          assert matrix.get("include"), "aucune zone sélectionnée"
+          print(f"{len(matrix['include'])} zone(s)")
+          PY
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.label }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Télécharger l'extrait OSM
+        run: |
+          curl --fail --location \
+            --retry 5 --retry-delay 15 \
+            --retry-connrefused --retry-all-errors \
+            --connect-timeout 30 \
+            "${{ matrix.pbf }}" --output "/tmp/${{ matrix.id }}.osm.pbf"
+          ls -lh "/tmp/${{ matrix.id }}.osm.pbf"
+
+      - name: Construire le paquet Valhalla
+        env:
+          VALHALLA_PACK_URL_BASE: https://github.com/${{ github.repository }}/releases/download/valhalla-tiles
+        run: |
+          ./scripts/build_valhalla_tiles.sh \
+            --pbf "/tmp/${{ matrix.id }}.osm.pbf" \
+            --id "${{ matrix.id }}" \
+            --output dist/valhalla
+          ls -lh "dist/valhalla/${{ matrix.id }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valhalla-${{ matrix.id }}
+          path: |
+            dist/valhalla/${{ matrix.id }}.zip
+            dist/valhalla/${{ matrix.id }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Release valhalla-tiles
+    needs: build
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish) || github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valhalla-*
+          path: dist/valhalla
+          merge-multiple: true
+
+      - name: Publier le catalogue et les paquets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -lh dist/valhalla
+          ./scripts/publish_valhalla_regions.sh \
+            --dir dist/valhalla \
+            --tag valhalla-tiles \
+            --merge
