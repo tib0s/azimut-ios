@@ -18,7 +18,7 @@ PBF=""
 ID=""
 OUTPUT="$ROOT/dist/valhalla"
 IMAGE="${VALHALLA_DOCKER_IMAGE:-ghcr.io/valhalla/valhalla:latest}"
-URL_BASE="${VALHALLA_PACK_URL_BASE:-https://github.com/tib0s/azimut-tiles/releases/download/valhalla-tiles}"
+URL_BASE="${VALHALLA_PACK_URL_BASE:-https://github.com/tib0s/azimut-ios/releases/download/valhalla-tiles}"
 
 usage() {
   cat <<'EOF'

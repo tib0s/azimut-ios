@@ -12,7 +12,7 @@ DIR="$ROOT/dist/valhalla"
 TAG="${VALHALLA_RELEASE_TAG:-valhalla-tiles}"
 MERGE=0
 # Les tuiles publiques vivent dans un dépôt séparé de l'application privée.
-export GH_REPO="${VALHALLA_RELEASE_REPO:-${GH_REPO:-tib0s/azimut-tiles}}"
+export GH_REPO="${VALHALLA_RELEASE_REPO:-${GH_REPO:-tib0s/azimut-ios}}"
 
 usage() {
   cat <<'EOF'
@@ -22,7 +22,7 @@ Publie les paquets Valhalla et le catalogue sur GitHub.
   --tag TAG       étiquette de release (défaut : valhalla-tiles)
   --merge         conserver les zones déjà publiées dans le catalogue
 
-Le dépôt cible est VALHALLA_RELEASE_REPO (défaut : tib0s/azimut-tiles).
+Le dépôt cible est VALHALLA_RELEASE_REPO (défaut : tib0s/azimut-ios).
 EOF
 }
 

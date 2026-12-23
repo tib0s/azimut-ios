@@ -1,21 +1,34 @@
-# Azimut — tuiles de routage Valhalla
+# Azimut iOS — tuiles, IPA et source AltStore/SideStore
 
-Dépôt public des **paquets de tuiles Valhalla hors ligne** utilisés par
-l'application iOS [Azimut](https://github.com/tib0s/azimut). L'application
-reste privée ; seules les tuiles et le catalogue sont publiés ici.
+Dépôt public des **artefacts iOS d'Azimut** : paquets de tuiles Valhalla hors
+ligne, IPA non signée et `source.json` pour AltStore/SideStore. Le code de
+l'application reste privé dans [tib0s/azimut](https://github.com/tib0s/azimut).
 
-## Téléchargement
+## Application iOS
+
+- IPA : <https://github.com/tib0s/azimut-ios/releases/latest>
+- Source AltStore/SideStore :
+
+```text
+https://github.com/tib0s/azimut-ios/releases/latest/download/source.json
+```
+
+L'IPA est **non signée** : AltStore, SideStore, Sideloadly ou TrollStore la
+resignent avec le compte Apple de l'utilisateur. Le `source.json` n'est créé
+qu'avec une release d'application (`v*`), pas avec la release des tuiles.
+
+## Téléchargement des tuiles
 
 Catalogue des 27 zones (métropole + outre-mer) :
 
 ```text
-https://github.com/tib0s/azimut-tiles/releases/download/valhalla-tiles/valhalla-regions.json
+https://github.com/tib0s/azimut-ios/releases/download/valhalla-tiles/valhalla-regions.json
 ```
 
-Paquets : `https://github.com/tib0s/azimut-tiles/releases/download/valhalla-tiles/<zone>.zip`
+Paquets : `https://github.com/tib0s/azimut-ios/releases/download/valhalla-tiles/<zone>.zip`
 
 La release est aussi visible ici :
-<https://github.com/tib0s/azimut-tiles/releases/tag/valhalla-tiles>
+<https://github.com/tib0s/azimut-ios/releases/tag/valhalla-tiles>
 
 Dans l'application, ouvrir le menu de l'aimant → **Télécharger les zones de
 routage…**, choisir une ou plusieurs zones, puis attendre la fin du
@@ -62,10 +75,10 @@ la release `valhalla-tiles`. Il tourne le **1er de chaque mois** et peut être
 lancé manuellement :
 
 ```bash
-gh workflow run valhalla-tiles.yml --repo tib0s/azimut-tiles \
+gh workflow run valhalla-tiles.yml --repo tib0s/azimut-ios \
   -f regions=all -f publish=true
 
-gh workflow run valhalla-tiles.yml --repo tib0s/azimut-tiles \
+gh workflow run valhalla-tiles.yml --repo tib0s/azimut-ios \
   -f regions=alsace,corse -f publish=true
 ```
 
@@ -74,12 +87,19 @@ En local :
 ```bash
 ./scripts/build_valhalla_tiles.sh \
   --pbf /tmp/alsace-latest.osm.pbf --id alsace --output dist/valhalla
-GH_REPO=tib0s/azimut-tiles ./scripts/publish_valhalla_regions.sh \
+GH_REPO=tib0s/azimut-ios ./scripts/publish_valhalla_regions.sh \
   --dir dist/valhalla --tag valhalla-tiles --merge
 ```
 
 Les extraits OSM viennent de [Geofabrik](https://download.geofabrik.de/europe/france.html).
 Le catalogue source est `valhalla_catalog.py`.
+
+## Publication
+
+Les releases `v*` contiennent l'IPA et `source.json`. La release
+`valhalla-tiles`, séparée, ne contient que les paquets de routage. Le dépôt
+public ne contient pas le code de l'application ; il sert uniquement de cible
+de publication et d'hébergement des fichiers téléchargeables.
 
 ## Données et licences
 
