@@ -17,6 +17,30 @@ L'IPA est **non signée** : AltStore, SideStore, Sideloadly ou TrollStore la
 resignent avec le compte Apple de l'utilisateur. Le `source.json` n'est créé
 qu'avec une release d'application (`v*`), pas avec la release des tuiles.
 
+## Installer avec SideStore / AltStore
+
+Méthode recommandée pour recevoir les mises à jour. L'application demande
+**iOS 17 minimum**.
+
+1. Installer **SideStore** ou **AltStore** sur l'iPhone.
+   - SideStore : suivre sa procédure d'installation initiale depuis un Mac/PC.
+   - AltStore classique : installer **AltServer** sur Mac/PC, puis AltStore
+     sur l'iPhone.
+2. Ouvrir AltStore/SideStore → **Sources** → **+**.
+3. Coller l'URL de la source :
+
+   ```text
+   https://github.com/tib0s/azimut-ios/releases/latest/download/source.json
+   ```
+
+4. Ouvrir la fiche **Azimut** → **Installer**.
+5. Si iOS le demande : **Réglages → Général → VPN et gestion de l'appareil**
+   → faire confiance au certificat développeur.
+
+Avec un compte Apple gratuit, l'app expire après **7 jours** : SideStore ou
+AltStore permettent de la rafraîchir. Un compte développeur Apple payant
+donne **1 an**.
+
 ## Téléchargement des tuiles
 
 Catalogue des 27 zones (métropole + outre-mer) :
